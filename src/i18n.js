@@ -59,7 +59,7 @@ const EN = {
   "주요과정소개": "Courses",
   "AI활용전문가과정": "AI Specialist Course",
   "ESG전문가과정": "ESG Specialist Course",
-  "지역혁신개발전문가과정": "Regional Innovation Course",
+  "지역혁신전문가과정": "Regional Innovation Course",
   "연간교육일정": "Annual Schedule",
   "교육과정개설": "Open a Course",
   "교육신청하기": "Apply",
@@ -138,9 +138,9 @@ const EN = {
   "지속가능의 시대,": "The age of sustainability —",
   "ESG 전문가": "lead as an ESG Expert",
   "로 앞서가세요": ".",
-  //  RIC: "지역을 되살리는 힘,<br><strong>지역혁신개발전문가(RIC)</strong>"
+  //  RIC: "지역을 되살리는 힘,<br><strong>지역혁신전문가(RIC)</strong>"
   "지역을 되살리는 힘,": "The power to revive regions —",
-  "지역혁신개발전문가(RIC)": "Regional Innovation Catalyst (RIC)",
+  "지역혁신전문가(RIC)": "Regional Innovation Catalyst (RIC)",
 
   // AI과정 수료생 분야 통계 라벨(src/aistats.js — .js 데이터라 사전 스캔 제외분)
   "기획·전략": "Planning & Strategy",
