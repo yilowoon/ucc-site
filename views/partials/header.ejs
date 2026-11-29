@@ -36,13 +36,10 @@
 <body class="subpage">
   <header class="site-header subpage scrolled" id="siteHeader">
     <div class="container nav-inner">
+      <% var _brandEn = (typeof lang !== 'undefined' && lang === 'en'); %>
       <a href="/" class="brand" aria-label="사단법인 도시공동체본부 홈">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="/img/ucc-symbol.png?v=2" alt="" width="36" height="35" />
-        </span>
         <span class="brand-text">
-          <span class="brand-ko"><%= (typeof lang !== 'undefined' && lang === 'en') ? 'UCC' : '도시공동체본부' %></span>
-          <span class="brand-en">Urban Community Center</span>
+          <span class="brand-ko<%= _brandEn ? ' brand-ko--en' : '' %>"><%= _brandEn ? 'Urban Community Center' : '도시공동체본부' %></span>
         </span>
       </a>
 

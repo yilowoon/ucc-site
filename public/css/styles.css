@@ -112,6 +112,8 @@ strong { font-weight: 700; color: var(--green-700); }
 .site-header.scrolled .brand-mark { color: var(--green-700); }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-ko { font-weight: 700; font-size: 1.1rem; color: #fff; letter-spacing: -0.02em; }
+/* 영문 페이지: 로고 없이 'URBAN COMMUNITY CENTER' 워드마크(대문자·자간) */
+.brand-ko--en { font-size: .92rem; letter-spacing: .1em; text-transform: uppercase; }
 .brand-en { font-size: .68rem; letter-spacing: .12em; color: rgba(255,255,255,.7); text-transform: uppercase; }
 .site-header.scrolled .brand-ko { color: var(--green-800); }
 .site-header.scrolled .brand-en { color: var(--muted); }
