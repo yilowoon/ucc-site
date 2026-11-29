@@ -39,7 +39,7 @@
       <% var _brandEn = (typeof lang !== 'undefined' && lang === 'en'); %>
       <a href="/" class="brand" aria-label="사단법인 도시공동체본부 홈">
         <span class="brand-text">
-          <span class="brand-ko<%= _brandEn ? ' brand-ko--en' : '' %>"><%= _brandEn ? 'Urban Community Center' : '도시공동체본부' %></span>
+          <span class="brand-ko<%= _brandEn ? ' brand-ko--en' : '' %>"><%- _brandEn ? 'Urban Community Center' : '도시공동체<br>본부' %></span>
         </span>
       </a>
 
