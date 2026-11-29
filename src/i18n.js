@@ -138,9 +138,9 @@ const EN = {
   "지속가능의 시대,": "The age of sustainability —",
   "ESG 전문가": "lead as an ESG Expert",
   "로 앞서가세요": ".",
-  //  RDC: "지역을 되살리는 힘,<br><strong>지역혁신개발전문가(RDC)</strong>"
+  //  RIC: "지역을 되살리는 힘,<br><strong>지역혁신개발전문가(RIC)</strong>"
   "지역을 되살리는 힘,": "The power to revive regions —",
-  "지역혁신개발전문가(RDC)": "Regional Innovation Development Expert (RDC)",
+  "지역혁신개발전문가(RIC)": "Regional Innovation Catalyst (RIC)",
 
   // AI과정 수료생 분야 통계 라벨(src/aistats.js — .js 데이터라 사전 스캔 제외분)
   "기획·전략": "Planning & Strategy",

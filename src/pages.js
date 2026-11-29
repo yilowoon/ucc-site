@@ -232,9 +232,9 @@ const PAGES = {
 
   // ===== 배움터 ===== (courses = 주요과정소개는 전용 뷰 views/courses.ejs 사용)
   rdc: {
-    group: "learn", title: "지역혁신개발전문가과정", en: "RDC PROFESSIONAL",
+    group: "learn", title: "지역혁신개발전문가과정", en: "RIC PROFESSIONAL",
     html: `
-      <p class="lead">지역회복을 <strong>진단부터 자립까지</strong> 설계·실행하는 현장 전문가, <strong>지역혁신개발전문가(RDC)</strong>를 양성합니다.</p>
+      <p class="lead">지역회복을 <strong>진단부터 자립까지</strong> 설계·실행하는 현장 전문가, <strong>지역혁신개발전문가(RIC)</strong>를 양성합니다.</p>
 
       <h3 class="page-h">과정 개요</h3>
       <p>리빙랩(Living Lab) 기반의 단계별 학습 체계로, 지역 자원을 조사하고 문제를 정의하여 표준 프로그램을 설계·실증하고, 지역이 스스로 설 수 있도록 자립·이양까지 이끄는 실무 역량을 기릅니다.</p>
@@ -253,12 +253,12 @@ const PAGES = {
         <div class="page-card"><h3>3. 자원조사·문제정의</h3><p>지역자원 매핑, 이해관계자 분석, 과제 도출</p></div>
         <div class="page-card"><h3>4. 표준 프로그램 설계</h3><p>지역회복 표준체계 적용, 실증(파일럿) 운영</p></div>
         <div class="page-card"><h3>5. 자립·이양</h3><p>운영모델·거버넌스 구축, 성과관리와 이양</p></div>
-        <div class="page-card"><h3>6. 수료·네트워크</h3><p>프로젝트 발표·수료, RDC 전문가 네트워크 연계</p></div>
+        <div class="page-card"><h3>6. 수료·네트워크</h3><p>프로젝트 발표·수료, RIC 전문가 네트워크 연계</p></div>
       </div>
 
       <h3 class="page-h">수료 후 활용</h3>
       <ul class="page-list">
-        <li>지역혁신전문가(RDC)·마을 코디네이터</li>
+        <li>지역혁신전문가(RIC)·마을 코디네이터</li>
         <li>지역재생·공동체 사업 기획·운영</li>
         <li>정책 자문 및 리빙랩 퍼실리테이터</li>
       </ul>
