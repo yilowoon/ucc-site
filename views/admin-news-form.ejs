@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+<div class="container admin-wrap">
+  <div class="admin-head">
+    <div>
+      <h1>도시공동체본부 활동 — 자동작성</h1>
+      <p class="admin-sub">개요와 사진만 올리면 <b>육하원칙(누가·언제·어디서·무엇을·어떻게·왜)</b>에 맞춰 활동 소식으로 자동 정리해 등록합니다.</p>
+    </div>
+    <div class="admin-head-actions">
+      <a class="btn btn-neutral btn-sm" href="/admin?board=news">활동 목록</a>
+      <a class="btn btn-neutral btn-sm" href="/admin">대시보드</a>
+    </div>
+  </div>
+
+  <% if (error) { %><p class="form-alert err"><%= error %></p><% } %>
+  <% if (!geminiOn) { %>
+    <p class="form-alert err">현재 서버에 Gemini 연동이 설정되지 않아 자동 체계화 없이 <b>개요 원문 그대로</b> 등록됩니다. (서버에 GEMINI_API_KEY 적용 시 자동 정리됩니다.)</p>
+  <% } %>
+
+  <form class="admin-write" method="post" action="/admin/news/new" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+    <div class="field">
+      <label for="overview">활동 개요 <span class="field-hint">아는 대로 자유롭게 적어주세요 — AI가 육하원칙으로 정리합니다</span></label>
+      <textarea id="overview" name="overview" rows="10"
+        placeholder="예) 지난 8월 12일 세종시 조치원읍 주민센터에서 지역회복 리빙랩 착수 워크숍을 열었다. 주민과 전문가 60여 명이 참여해 빈집 활용, 마을 돌봄 등 생활 의제를 발굴했고, 분과별 실행계획을 논의했다. 앞으로 분기마다 리빙랩을 이어갈 예정."><%= esc(form.overview) %></textarea>
+    </div>
+
+    <div class="write-grid">
+      <div class="field">
+        <label for="date">일시 <span class="field-hint">선택</span></label>
+        <input type="text" id="date" name="date" value="<%= esc(form.date) %>" placeholder="예) 2026-08-12 / 8월 중" maxlength="60" />
+      </div>
+      <div class="field">
+        <label for="place">장소 <span class="field-hint">선택</span></label>
+        <input type="text" id="place" name="place" value="<%= esc(form.place) %>" placeholder="예) 세종시 조치원읍 주민센터" maxlength="120" />
+      </div>
+      <div class="field">
+        <label for="host">주최·주관·참여 <span class="field-hint">선택</span></label>
+        <input type="text" id="host" name="host" value="<%= esc(form.host) %>" placeholder="예) 도시공동체본부 주관 / 주민·전문가 60여 명" maxlength="160" />
+      </div>
+    </div>
+
+    <div class="write-grid">
+      <div class="field">
+        <label for="title">제목 초안 <span class="field-hint">비워두면 AI가 생성</span></label>
+        <input type="text" id="title" name="title" value="<%= esc(form.title) %>" placeholder="(선택) 직접 쓰고 싶은 제목" maxlength="200" />
+      </div>
+      <div class="field field-check">
+        <label><input type="checkbox" name="pinned" value="1" <%= form.pinned ? 'checked' : '' %> /> 상단 고정(공지)</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="files">사진 자료 <span class="field-hint">이미지(jpg·png·gif·webp) · 최대 12MB, 12장</span></label>
+      <input type="file" id="files" name="files" multiple accept="image/*" />
+    </div>
+
+    <div class="write-actions">
+      <button type="submit" class="btn btn-primary">AI로 정리해 등록</button>
+      <a class="btn btn-neutral" href="/admin?board=news">취소</a>
+    </div>
+    <p class="field-hint" style="margin-top:10px">등록 버튼을 누르면 AI가 내용을 정리하는 동안 몇 초 정도 걸릴 수 있습니다. 등록 후 활동글에서 바로 [수정]으로 다듬을 수 있습니다.</p>
+  </form>
+</div>
+<%- include('partials/footer') %>

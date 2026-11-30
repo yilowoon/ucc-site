@@ -105,6 +105,12 @@
           <span class="admin-card-num"><%= stats.newsletter %></span>
           <span class="admin-card-write" onclick="event.preventDefault();location.href='/admin?board=newsletter'">목록 →</span>
         </a>
+      <% } else if (k === 'news') { %>
+        <a class="admin-card" href="/admin?board=news">
+          <span class="admin-card-name"><%= boards['news'].name %></span>
+          <span class="admin-card-num"><%= counts['news'] %></span>
+          <span class="admin-card-write" onclick="event.preventDefault();location.href='/admin/news/new'">＋ AI 활동작성</span>
+        </a>
       <% } else { %>
         <a class="admin-card" href="/admin?board=<%= k %>">
           <span class="admin-card-name"><%= boards[k].name %></span>
@@ -141,6 +147,9 @@
           <input type="hidden" name="from" value="admin" />
           <button type="submit" class="btn btn-neutral btn-sm">📰 지금 수집</button>
         </form>
+      <% } else if (filterBoard === 'news') { %>
+        <a class="btn btn-primary btn-sm" href="/admin/news/new">＋ AI 활동작성</a>
+        <a class="btn btn-neutral btn-sm" href="/admin/write?board=news">직접 작성</a>
       <% } else { %>
         <a class="btn btn-primary btn-sm" href="/admin/write?board=<%= filterBoard === 'all' ? 'notice' : filterBoard %>">＋ 새 글 작성</a>
       <% } %>

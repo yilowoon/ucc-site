@@ -169,6 +169,59 @@ async function toEnglishLong(text, { html, chunkChars = 3200 } = {}) {
   return out.join("\n\n");
 }
 
+/* '도시공동체본부 활동'(news 게시판) 자동 체계화 ─────────────────────────────
+ * 관리자가 적은 '개요(러프 메모)'를 육하원칙(누가·언제·어디서·무엇을·어떻게·왜)에
+ * 맞춘 '활동 소식' 한 편으로 구조화한다. board-post 는 nl2br(평문)로 렌더하므로
+ * 본문은 반드시 '평문'(HTML·마크다운 금지)으로 생성한다.
+ *
+ * 지침(등록된 활동글 성격 분석 기반):
+ *  - 제목: 핵심 성과/결과가 드러나는 보도형 헤드라인(필요 시 ' — 참여규모·성과' 부제).
+ *  - 본문 순서: (1) 리드문 → (2) [활동 개요] 항목 블록 → (3) 상세 서술 → (4) 의의/기대.
+ *  - 입력에 없는 사실(숫자·인용·기관명 등)은 '지어내지 않는다'(모르는 항목은 생략).
+ *
+ * 반환 { title, body } (평문). 키 없음/입력 없음/호출 실패 → null(라우트가 원문 폴백).
+ */
+async function structureActivity({ overview, date, place, host, title } = {}) {
+  const raw = String(overview == null ? "" : overview).trim();
+  if (!raw || !GEMINI_KEY()) return null;
+  const hints = [];
+  if (date) hints.push("일시(참고): " + String(date).trim());
+  if (place) hints.push("장소(참고): " + String(place).trim());
+  if (host) hints.push("주최·주관·참여(참고): " + String(host).trim());
+  if (title) hints.push("제목 초안(참고): " + String(title).trim());
+  const prompt = [
+    "너는 '사단법인 도시공동체본부'의 홍보 담당자다. 아래 '활동 개요'(담당자가 적은 메모)를",
+    "독자에게 전하는 '활동 소식' 한 편으로, 육하원칙(누가·언제·어디서·무엇을·어떻게·왜)에 맞춰 체계화하라.",
+    "",
+    "[작성 지침]",
+    "- 제목: 핵심 성과/결과가 드러나는 보도형 헤드라인. 필요하면 ' — 참여규모·성과' 형태의 짧은 부제를 덧붙인다. 공백 포함 30자 안팎 권장, 과장·낚시성 표현 금지.",
+    "- 본문은 반드시 '평문'으로 작성한다. HTML 태그·마크다운(**, #, -, >)·이모지를 쓰지 말 것.",
+    "- 본문 구조(순서 고정, 블록 사이에는 빈 줄 1개):",
+    "  (1) 리드문 1~2문장: 언제·어디서·누가·무엇을 압축해 전한다.",
+    "  (2) '[활동 개요]' 한 줄을 적고, 다음 줄부터 '개요에서 확인되는 항목만' 각 줄 머리에 '· '을 붙여 적는다:",
+    "      · 일시:  · 장소:  · 주최·주관:  · 참여:  · 주요 내용:",
+    "  (3) 상세 서술 1~2문단: 활동의 경과와 내용을 서술한다.",
+    "  (4) 의의/기대 1문단: 지역 회복·자립, 공동체, 주민 참여 등 본부의 지향과 연결한 의미나 향후 계획.",
+    "- 문체: 신뢰감 있는 비영리단체 보도체('합니다/했습니다'체).",
+    "- 매우 중요: 개요에 '없는 사실'(구체적 숫자·인용·기관명·날짜 등)을 지어내지 말 것. 확인되지 않는 항목의 줄은 통째로 생략한다.",
+    "- 한국어로 작성한다.",
+    "",
+    hints.length ? "[보조 정보]\n" + hints.join("\n") + "\n" : "",
+    "[활동 개요]",
+    raw,
+    "",
+    '다음 JSON만 출력(설명 없이): { "title": "<제목>", "body": "<본문 평문>" }',
+  ].filter(Boolean).join("\n");
+  const j = await callJson(prompt, { temperature: 0.4, maxTokens: 4096 });
+  if (!j || typeof j.body !== "string" || !j.body.trim()) return null;
+  const outTitle = (typeof j.title === "string" && j.title.trim())
+    ? j.title.trim().replace(/^["'\s]+|["'\s]+$/g, "").slice(0, 200)
+    : String(title || "").trim();
+  // 혹시 모를 마크다운 잔여 기호 제거(평문 보장)
+  const body = j.body.trim().replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,6}\s+/gm, "");
+  return { title: outTitle, body };
+}
+
 function hasGemini() { return !!GEMINI_KEY(); }
 
-module.exports = { proofreadKo, toEnglish, toEnglishObject, toEnglishLong, hasGemini, hasKorean, looksHtml };
+module.exports = { proofreadKo, toEnglish, toEnglishObject, toEnglishLong, structureActivity, hasGemini, hasKorean, looksHtml };

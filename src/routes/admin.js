@@ -286,6 +286,66 @@ module.exports = function adminRoutes({ verifyCsrf }) {
     }
   });
 
+  // ---------- 도시공동체본부 활동(news): 육하원칙 자동 체계화 작성 ----------
+  // 관리자가 '개요(러프 메모) + 사진'만 입력하면 Gemini 가 육하원칙(누가·언제·어디서·무엇을·
+  // 어떻게·왜)에 맞춘 보도형 활동 소식으로 구조화해 posts(board='news')에 등록한다.
+  // Gemini 키 없음/호출 실패 시 개요 원문을 본문으로 저장(관리자 입력 유실 방지).
+  router.get("/news/new", requireAdmin, (req, res) => {
+    res.render("admin-news-form", {
+      ...res.locals,
+      title: "활동 자동작성",
+      form: { title: "", overview: "", date: "", place: "", host: "", pinned: 0 },
+      error: null,
+      geminiOn: !!process.env.GEMINI_API_KEY,
+    });
+  });
+
+  router.post("/news/new", requireAdmin, handleUpload("files"), verifyCsrf, async (req, res, next) => {
+    const form = {
+      title: (req.body.title || "").trim(),
+      overview: (req.body.overview || "").trim(),
+      date: (req.body.date || "").trim(),
+      place: (req.body.place || "").trim(),
+      host: (req.body.host || "").trim(),
+      pinned: req.body.pinned ? 1 : 0,
+    };
+    const back = (error, status = 400) => {
+      cleanupFiles(req.files);
+      return res.status(status).render("admin-news-form", {
+        ...res.locals, title: "활동 자동작성", form, error, geminiOn: !!process.env.GEMINI_API_KEY,
+      });
+    };
+    if (!form.overview && !form.title) return back("활동 개요를 입력해 주세요.");
+    try {
+      // 1) Gemini 육하원칙 체계화 (실패/키없음 → 개요 원문 폴백)
+      let structured = null;
+      try {
+        structured = await translate.structureActivity({
+          overview: form.overview, date: form.date, place: form.place, host: form.host, title: form.title,
+        });
+      } catch (e) { console.error("[news] 체계화 오류:", e.message); }
+      const finalTitle =
+        (structured && structured.title) ||
+        form.title ||
+        (form.overview.split(/\n/)[0] || "").slice(0, 60).trim() ||
+        "도시공동체본부 활동";
+      const finalBody = (structured && structured.body) || form.overview;
+      const now = new Date().toISOString();
+      const pinnedAt = form.pinned ? now : "";
+      const info = db.prepare(
+        `INSERT INTO posts (board, title, content, author, pinned, pinned_at, created_at, updated_at)
+         VALUES ('news', ?, ?, '관리자', ?, ?, ?, ?)`
+      ).run(finalTitle, finalBody, form.pinned, pinnedAt, now, now);
+      const postId = info.lastInsertRowid;
+      insertAttachments(postId, req.files);
+      processPostI18n(postId); // 백그라운드: 한글 교정 + 영문 번역(_en)
+      res.redirect(`/board/news/${postId}`);
+    } catch (e) {
+      cleanupFiles(req.files);
+      next(e);
+    }
+  });
+
   // ---------- 수정 ----------
   router.get("/edit/:id", requireAdmin, (req, res, next) => {
     const id = parseInt(req.params.id, 10);
