@@ -40,14 +40,13 @@
       </div>
     </div>
 
-    <div class="write-grid">
-      <div class="field">
-        <label for="title">제목 초안 <span class="field-hint">비워두면 AI가 생성</span></label>
-        <input type="text" id="title" name="title" value="<%= esc(form.title) %>" placeholder="(선택) 직접 쓰고 싶은 제목" maxlength="200" />
-      </div>
-      <div class="field field-check">
-        <label><input type="checkbox" name="pinned" value="1" <%= form.pinned ? 'checked' : '' %> /> 상단 고정(공지)</label>
-      </div>
+    <div class="field">
+      <label for="title">제목 초안 <span class="field-hint">비워두면 AI가 생성</span></label>
+      <input type="text" id="title" name="title" value="<%= esc(form.title) %>" placeholder="(선택) 직접 쓰고 싶은 제목" maxlength="200" />
+    </div>
+
+    <div class="field field-check">
+      <label><input type="checkbox" name="pinned" value="1" <%= form.pinned ? 'checked' : '' %> /> 상단 고정(공지)</label>
     </div>
 
     <div class="field">
