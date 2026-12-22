@@ -15,12 +15,15 @@ const mailer = require("../mailer"); // 정회원 전환 시 환영 메일 발�
 
 /* 게시물 이원화 처리(백그라운드): ① 한글 오타 자동 교정(원문 교체 + 백업 로그)
  * ② 영어 번역본(_en) 생성. 실패해도 한국어 글은 그대로 노출되므로 안전. */
-async function processPostI18n(postId) {
+async function processPostI18n(postId, opts = {}) {
   try {
     const p = db.prepare("SELECT id, title, content FROM posts WHERE id = ?").get(postId);
     if (!p) return;
     // 1) 한글 오타·맞춤법·띄어쓰기 교정 → 원문 교체 + proofread_log 백업
-    for (const f of ["title", "content"]) {
+    // 관리자가 '제목'을 직접 입력한 글은 제목을 '그대로' 두기 위해 교정 대상에서 제외
+    // (영문 번역은 아래 2)에서 그대로 수행 — 영어 제목은 생성됨).
+    const fields = opts.skipTitleProofread ? ["content"] : ["title", "content"];
+    for (const f of fields) {
       const r = await translate.proofreadKo(p[f]);
       if (r.changed) {
         try {
@@ -324,9 +327,12 @@ module.exports = function adminRoutes({ verifyCsrf }) {
           overview: form.overview, date: form.date, place: form.place, host: form.host, title: form.title,
         });
       } catch (e) { console.error("[news] 체계화 오류:", e.message); }
+      // 제목: 관리자가 '제목 초안'을 직접 입력했으면 그 값을 '그대로' 사용한다
+      // (AI 자동생성 제목으로 덮어쓰지 않음). 비워둔 경우에만 AI 생성 제목 →
+      // 개요 첫 줄 순으로 폴백한다.
       const finalTitle =
-        (structured && structured.title) ||
         form.title ||
+        (structured && structured.title) ||
         (form.overview.split(/\n/)[0] || "").slice(0, 60).trim() ||
         "도시공동체본부 활동";
       const finalBody = (structured && structured.body) || form.overview;
@@ -338,7 +344,8 @@ module.exports = function adminRoutes({ verifyCsrf }) {
       ).run(finalTitle, finalBody, form.pinned, pinnedAt, now, now);
       const postId = info.lastInsertRowid;
       insertAttachments(postId, req.files);
-      processPostI18n(postId); // 백그라운드: 한글 교정 + 영문 번역(_en)
+      // 관리자가 제목을 직접 입력했으면 제목은 교정 없이 '그대로' 유지(영문 번역은 수행)
+      processPostI18n(postId, { skipTitleProofread: !!form.title }); // 백그라운드
       res.redirect(`/board/news/${postId}`);
     } catch (e) {
       cleanupFiles(req.files);
