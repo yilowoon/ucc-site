@@ -37,10 +37,23 @@
   <header class="site-header subpage scrolled" id="siteHeader">
     <div class="container nav-inner">
       <% var _brandEn = (typeof lang !== 'undefined' && lang === 'en'); %>
+      <% var _isAdminPage = (typeof path !== 'undefined' && /^\/admin(\/|$)/.test(path)); %>
       <a href="/" class="brand" aria-label="사단법인 도시공동체본부 홈">
-        <span class="brand-text">
-          <span class="brand-ko<%= _brandEn ? ' brand-ko--en' : '' %>"><%- _brandEn ? 'Urban Community Center' : '도시공동체<br>본부' %></span>
-        </span>
+        <% if (_isAdminPage) { %>
+          <%# 관리자 페이지: 공간 제약으로 로고 없이 텍스트만(도시공동체 본부 / EN: URBAN COMMUNITY CENTER) %>
+          <span class="brand-text">
+            <span class="brand-ko<%= _brandEn ? ' brand-ko--en' : '' %>"><%- _brandEn ? 'Urban Community Center' : '도시공동체<br>본부' %></span>
+          </span>
+        <% } else { %>
+          <%# 그 외 모든 서브페이지: 메인페이지와 동일한 로고(심볼 + 브랜드) 일괄 적용 %>
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/img/ucc-symbol.png?v=2" alt="" width="36" height="35" />
+          </span>
+          <span class="brand-text">
+            <span class="brand-ko"><%= _brandEn ? 'UCC' : '도시공동체본부' %></span>
+            <span class="brand-en">Urban Community Center</span>
+          </span>
+        <% } %>
       </a>
 
       <nav class="main-nav" aria-label="주요 메뉴">
