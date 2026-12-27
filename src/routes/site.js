@@ -120,7 +120,7 @@ module.exports = function siteRoutes({ verifyCsrf }) {
       const { reply } = await chatkb.answer(message, history);
       res.json({ reply });
     } catch (e) {
-      res.json({ reply: "죄송합니다. 지금은 답변이 어렵습니다. 1670-9678 또는 contact@ucc.or.kr 로 문의해 주세요." });
+      res.json({ reply: "죄송합니다. 지금은 답변이 어렵습니다. 1555-3045 또는 contact@ucc.or.kr 로 문의해 주세요." });
     }
   });
 
@@ -561,7 +561,7 @@ module.exports = function siteRoutes({ verifyCsrf }) {
     const email = (req.body.email || "").trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return back("이메일을 정확히 입력해 주세요.");
     // 메일 발송이 아예 불가하면 재설정 자체가 의미 없으므로 안내(이메일 존재 여부와 무관하게 동일 응답)
-    if (!mailer.hasSmtp()) return back("현재 메일 발송이 설정되어 있지 않아 PIN 재설정 메일을 보낼 수 없습니다. 1670-9678 또는 contact@ucc.or.kr 로 문의해 주세요.");
+    if (!mailer.hasSmtp()) return back("현재 메일 발송이 설정되어 있지 않아 PIN 재설정 메일을 보낼 수 없습니다. 1555-3045 또는 contact@ucc.or.kr 로 문의해 주세요.");
     const rows = db.prepare("SELECT name FROM contacts WHERE email = ? AND pw_hash <> '' ORDER BY id DESC").all(email);
     if (rows.length) {
       const pin = String(crypto.randomInt(1000, 10000)); // 1000~9999 (앞자리 0 없이 항상 4자리)
@@ -704,7 +704,7 @@ module.exports = function siteRoutes({ verifyCsrf }) {
 
     const r = await mailer.sendMail(email, subject, text, html);
     if (!r.sent) {
-      if (IS_PROD) return res.json({ ok: false, error: "메일 발송이 설정되지 않았습니다. 사무처(1670-9678)로 문의해 주세요." });
+      if (IS_PROD) return res.json({ ok: false, error: "메일 발송이 설정되지 않았습니다. 사무처(1555-3045)로 문의해 주세요." });
       return res.json({ ok: true, sent: false, devCode: code }); // 개발: 화면에서 확인
     }
     res.json({ ok: true, sent: true });
@@ -868,7 +868,7 @@ module.exports = function siteRoutes({ verifyCsrf }) {
     }
     // 발송 실패
     console.error("[forgot] 메일 발송 실패:", r.reason || "unknown");
-    if (IS_PROD) return fail("메일 발송에 실패했습니다. 사무처(1670-9678)로 문의해 주세요.");
+    if (IS_PROD) return fail("메일 발송에 실패했습니다. 사무처(1555-3045)로 문의해 주세요.");
     // 개발환경(SMTP 미설정): 화면에서 임시 비밀번호 확인 + 비번 교체
     db.prepare("UPDATE members SET password_hash = ? WHERE id = ?").run(bcrypt.hashSync(tempPw, 10), m.id);
     return done({ devPw: tempPw });

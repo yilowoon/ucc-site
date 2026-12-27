@@ -48,7 +48,7 @@ module.exports = function execRoutes({ verifyCsrf }) {
     if (req.session && req.session.member) {
       return res.status(403).render("message", {
         ...res.locals, title: "임원 전용", heading: "임원 전용 페이지입니다",
-        body: "임원으로 승인된 회원만 이용할 수 있습니다. 승인 문의는 사무처(1670-9678)로 연락해 주세요.", backUrl: "/",
+        body: "임원으로 승인된 회원만 이용할 수 있습니다. 승인 문의는 사무처(1555-3045)로 연락해 주세요.", backUrl: "/",
       });
     }
     return res.redirect("/login?next=" + encodeURIComponent(req.originalUrl));

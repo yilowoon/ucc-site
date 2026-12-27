@@ -150,7 +150,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (d) {
         hideTyping();
-        var reply = (d && d.reply) || "죄송합니다. 지금은 답변이 어렵습니다. 1670-9678로 문의해 주세요.";
+        var reply = (d && d.reply) || "죄송합니다. 지금은 답변이 어렵습니다. 1555-3045로 문의해 주세요.";
         addMsg("bot", reply);
         history.push({ role: "bot", text: reply });
       })

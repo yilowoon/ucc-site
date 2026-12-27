@@ -107,7 +107,7 @@ const PAGES = {
       <ul class="page-list">
         <li><strong>기관명</strong> 사단법인 도시공동체본부 (행정안전부 소관 비영리법인)</li>
         <li><strong>주소</strong> 대전광역시 유성구 대정로 28번안길 71</li>
-        <li><strong>전화</strong> 1670-9678</li>
+        <li><strong>전화</strong> 1555-3045</li>
         <li><strong>이메일</strong> contact@ucc.or.kr</li>
         <li><strong>웹사이트</strong> <a href="https://ucc.or.kr" target="_blank" rel="noopener">ucc.or.kr</a></li>
       </ul>

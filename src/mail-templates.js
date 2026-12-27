@@ -36,7 +36,7 @@ function welcomeMemberMail(m, paidAt) {
     (fee > 0 ? `· 납부금액: ${fee.toLocaleString()}원\n` : "") +
     `· 회비납부일: ${paidDate}\n\n` +
     `다시 한번 도시공동체본부의 정회원이 되신 것을 환영합니다.\n감사합니다.\n\n` +
-    `사단법인 도시공동체본부 사무처\n대표전화 1670-9678 · https://ucc.or.kr`;
+    `사단법인 도시공동체본부 사무처\n대표전화 1555-3045 · https://ucc.or.kr`;
 
   const row = (label, val) =>
     `<tr><td style="padding:9px 0;color:#6b766f;font-size:13px;width:96px;vertical-align:top">${label}</td>` +
@@ -66,7 +66,7 @@ function welcomeMemberMail(m, paidAt) {
       '</div>' +
       '<div style="background:#f4f5f1;border-top:1px solid #e4e2da;padding:16px 26px;color:#6b766f;font-size:12px;line-height:1.6">' +
         '<b style="color:#16211c">사단법인 도시공동체본부</b> 사무처<br>' +
-        '대표전화 1670-9678 · <a href="https://ucc.or.kr" style="color:#123a2e;text-decoration:none">ucc.or.kr</a><br>' +
+        '대표전화 1555-3045 · <a href="https://ucc.or.kr" style="color:#123a2e;text-decoration:none">ucc.or.kr</a><br>' +
         '<span style="color:#9aa39c">본 메일은 회원가입 및 회비 납부 확인에 따라 발송되었습니다.</span>' +
       '</div>' +
     '</div></div>';
@@ -84,7 +84,7 @@ function resetPasswordMail(m, tempPw) {
     `로그인 후 보안을 위해 반드시 새 비밀번호로 변경해 주세요.\n` +
     `본인이 요청하지 않았다면 이 메일을 무시하고 비밀번호를 변경해 주세요.\n\n` +
     `로그인: https://ucc.or.kr/login\n\n` +
-    `사단법인 도시공동체본부 사무처\n대표전화 1670-9678 · https://ucc.or.kr`;
+    `사단법인 도시공동체본부 사무처\n대표전화 1555-3045 · https://ucc.or.kr`;
 
   const html =
     '<div style="font-family:\'Malgun Gothic\',AppleSDGothicNeo,sans-serif;background:#eef1ec;padding:28px 14px">' +
@@ -102,7 +102,7 @@ function resetPasswordMail(m, tempPw) {
       '</div>' +
       '<div style="background:#f4f5f1;border-top:1px solid #e4e2da;padding:16px 26px;color:#6b766f;font-size:12px;line-height:1.6">' +
         '<b style="color:#16211c">사단법인 도시공동체본부</b> 사무처<br>' +
-        '대표전화 1670-9678 · <a href="https://ucc.or.kr" style="color:#123a2e;text-decoration:none">ucc.or.kr</a>' +
+        '대표전화 1555-3045 · <a href="https://ucc.or.kr" style="color:#123a2e;text-decoration:none">ucc.or.kr</a>' +
       '</div>' +
     '</div></div>';
 
@@ -125,7 +125,7 @@ function associateReminderMail(m, joinUrl, keepUrl) {
     `▶ 정회원 가입하기: ${joinUrl}\n` +
     `▶ 준회원으로 유지(안내 메일 그만 받기): ${keepUrl}\n\n` +
     `준회원으로 계속 이용하셔도 대부분의 서비스는 그대로 이용하실 수 있습니다.\n\n` +
-    `사단법인 도시공동체본부 사무처 · 대표전화 1670-9678 · https://ucc.or.kr`;
+    `사단법인 도시공동체본부 사무처 · 대표전화 1555-3045 · https://ucc.or.kr`;
 
   const html =
     '<div style="font-family:\'Malgun Gothic\',AppleSDGothicNeo,sans-serif;background:#eef1ec;padding:28px 14px">' +
@@ -149,7 +149,7 @@ function associateReminderMail(m, joinUrl, keepUrl) {
       '</div>' +
       '<div style="background:#f4f5f1;border-top:1px solid #e4e2da;padding:16px 26px;color:#6b766f;font-size:12px;line-height:1.6">' +
         '<b style="color:#16211c">사단법인 도시공동체본부</b> 사무처<br>' +
-        '대표전화 1670-9678 · <a href="https://ucc.or.kr" style="color:#123a2e;text-decoration:none">ucc.or.kr</a>' +
+        '대표전화 1555-3045 · <a href="https://ucc.or.kr" style="color:#123a2e;text-decoration:none">ucc.or.kr</a>' +
       '</div>' +
     '</div></div>';
 
@@ -168,7 +168,7 @@ function contactPinMail(pin, name) {
     `보안을 위해 이 PIN은 타인에게 알려주지 마세요.\n` +
     `본인이 요청하지 않았다면 이 메일을 무시하셔도 됩니다(기존 PIN은 더 이상 사용되지 않습니다).\n\n` +
     `문의 확인: https://ucc.or.kr/contact?mode=check\n\n` +
-    `사단법인 도시공동체본부 사무처\n대표전화 1670-9678 · https://ucc.or.kr`;
+    `사단법인 도시공동체본부 사무처\n대표전화 1555-3045 · https://ucc.or.kr`;
 
   const html =
     '<div style="font-family:\'Malgun Gothic\',AppleSDGothicNeo,sans-serif;background:#eef1ec;padding:28px 14px">' +
@@ -186,7 +186,7 @@ function contactPinMail(pin, name) {
       '</div>' +
       '<div style="background:#f4f5f1;border-top:1px solid #e4e2da;padding:16px 26px;color:#6b766f;font-size:12px;line-height:1.6">' +
         '<b style="color:#16211c">사단법인 도시공동체본부</b> 사무처<br>' +
-        '대표전화 1670-9678 · <a href="https://ucc.or.kr" style="color:#123a2e;text-decoration:none">ucc.or.kr</a>' +
+        '대표전화 1555-3045 · <a href="https://ucc.or.kr" style="color:#123a2e;text-decoration:none">ucc.or.kr</a>' +
       '</div>' +
     '</div></div>';
 
@@ -205,7 +205,7 @@ function wrap(heading, bodyHtml) {
       `<div style="padding:26px">${bodyHtml}</div>` +
       '<div style="background:#f4f5f1;border-top:1px solid #e4e2da;padding:16px 26px;color:#6b766f;font-size:12px;line-height:1.6">' +
         '<b style="color:#16211c">사단법인 도시공동체본부</b> 사무처<br>' +
-        '대표전화 1670-9678 · <a href="https://ucc.or.kr" style="color:#123a2e;text-decoration:none">ucc.or.kr</a>' +
+        '대표전화 1555-3045 · <a href="https://ucc.or.kr" style="color:#123a2e;text-decoration:none">ucc.or.kr</a>' +
       '</div>' +
     '</div></div>'
   );
@@ -222,7 +222,7 @@ function eduReplyMail(app, replyText) {
     `${who}님, 신청해 주신 교육${course ? `(${course})` : ""} 문의에 대한 답변입니다.\n\n` +
     `${reply}\n\n` +
     `추가 문의는 본 메일에 회신하시거나 contact@ucc.or.kr 로 보내주세요.\n\n` +
-    `사단법인 도시공동체본부 사무처\n대표전화 1670-9678 · https://ucc.or.kr`;
+    `사단법인 도시공동체본부 사무처\n대표전화 1555-3045 · https://ucc.or.kr`;
   const body =
     `<p style="font-size:15px;color:#16211c;margin:0 0 6px"><b>${esc(who)}</b>님, 신청해 주셔서 감사합니다.</p>` +
     `<p style="font-size:14px;color:#3a463f;line-height:1.7;margin:0 0 16px">신청하신 교육${course ? ` <b>${esc(course)}</b>` : ""} 문의에 대한 답변을 안내드립니다.</p>` +
@@ -241,7 +241,7 @@ function eduRejectMail(app, reason) {
     `${who}님, 접수하신 교육신청${course ? `(${course})` : ""}은 아래 사유로 처리되지 못했습니다.\n\n` +
     `사유: ${why || "신청 내용 확인 불가"}\n\n` +
     `정상적인 교육 문의는 contact@ucc.or.kr 로 다시 보내주시면 안내드리겠습니다.\n\n` +
-    `사단법인 도시공동체본부 사무처\n대표전화 1670-9678 · https://ucc.or.kr`;
+    `사단법인 도시공동체본부 사무처\n대표전화 1555-3045 · https://ucc.or.kr`;
   const body =
     `<p style="font-size:15px;color:#16211c;margin:0 0 6px"><b>${esc(who)}</b>님께 안내드립니다.</p>` +
     `<p style="font-size:14px;color:#3a463f;line-height:1.7;margin:0 0 16px">접수하신 교육신청${course ? ` <b>${esc(course)}</b>` : ""}은 아래 사유로 처리되지 못했습니다.</p>` +
